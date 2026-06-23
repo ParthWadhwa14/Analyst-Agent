@@ -1,0 +1,27 @@
+# --- Multi-agent orchestration ---
+crewai
+crewai_tools
+
+# --- LLM (Groq, with multi-model fallback handled in engine/llm.py) ---
+groq
+python-dotenv
+
+# --- Data processing & ML ---
+pandas
+numpy
+openpyxl
+scikit-learn
+
+# --- NLP (sentiment + topic modeling) ---
+nltk
+
+# --- Visualization ---
+matplotlib
+seaborn
+Pillow
+
+# --- Reporting ---
+markdown-pdf
+
+# --- App ---
+streamlit

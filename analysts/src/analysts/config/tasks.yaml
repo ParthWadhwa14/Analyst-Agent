@@ -1,0 +1,68 @@
+engineer_data_task:
+  description: >
+    Prepare the dataset at '{dataset_path}' for analysis.
+    1. Call profile_dataset to learn the real structure (rows, columns, roles, missingness,
+       suggested target and task type).
+    2. Call clean_dataset to impute missing values, drop duplicates, parse dates and cap outliers.
+    Report exactly what the tools returned — the counts, percentages and actions taken.
+  expected_output: >
+    A concise data-readiness summary: dataset shape, column roles, missing-value treatment,
+    duplicates removed, outliers handled, and the suggested target variable and task type.
+  agent: data_engineer
+
+plan_analysis_task:
+  description: >
+    Using the data-readiness summary, define the analytical strategy for predicting
+    '{target_variable}' (use the suggested target if this is blank or 'auto') within the context
+    of '{business_context}'.
+    Decide and state: the confirmed target, whether it is regression or classification, the
+    relationships worth probing, and the risks to watch. Only if a column's meaning or a domain
+    benchmark is genuinely ambiguous, use web search to clarify it — otherwise do not search.
+  expected_output: >
+    A short strategic plan: confirmed target + task type, the key hypotheses to test in EDA, the
+    family of models likely to fit best (with brief justification), and the main risks. Note any
+    external fact found via web search (with its source) — or state that none was needed.
+  agent: data_strategist
+
+explore_data_task:
+  description: >
+    Explore the cleaned data to surface decision-relevant structure.
+    1. Call explore_data (pass the confirmed target) to compute correlations and render charts.
+    2. If the profile reported text columns, call analyze_text for sentiment and themes.
+    Summarize the strongest findings with their exact numbers and say which features the modeling
+    step should prioritise.
+  expected_output: >
+    A findings summary: the strongest correlation pairs (with r values), notable distributions or
+    outliers, any text sentiment/themes, and a short list of features to prioritise in modeling.
+  agent: insight_analyst
+
+model_data_task:
+  description: >
+    Build and select the best predictive model for the confirmed target.
+    1. Call prepare_ml_data to learn the task type, feature count, class balance and available
+       model names.
+    2. Reason about which algorithms and hyperparameter grids best suit THIS data, then call
+       train_models with a JSON model_specs list of your chosen models + grids. Choose a strong,
+       diverse set (e.g. a linear/logistic baseline plus tree ensembles and gradient boosting),
+       with hyperparameter grids sized to the data.
+    3. Read the REAL cross-validated metrics. If the best model is weak, refine your model_specs
+       and call train_models once more.
+    Report the winning model and its exact metrics, the top feature-importance drivers, and the
+    forecast — all taken from the tool output, never invented.
+  expected_output: >
+    A modeling report: the models you chose and why, the performance comparison table with REAL
+    metrics (R2/MAE/RMSE or Accuracy/F1/precision/recall), the best model + its hyperparameters,
+    the top predictive drivers, and the forecast direction.
+  agent: ml_scientist
+
+report_task:
+  description: >
+    Produce the final deliverables. Call compile_report (pass the business context '{business_context}'
+    and any verified external context from the strategy step) to assemble the professional PDF +
+    Markdown report with embedded charts and real numbers. Then write a tight executive briefing.
+    Cite exact numbers; never contradict the computed metrics; include no code.
+  expected_output: >
+    An executive briefing in Markdown (Executive Summary, Key Findings, Predictive Performance,
+    Strategic Recommendations, Deliverables) that cites exact metrics and lists the generated
+    file paths (PDF report, cleaned dataset, ML-ready train/test matrices).
+  agent: report_writer
